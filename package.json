@@ -1,0 +1,35 @@
+{
+  "name": "clawhunt-3309-detail-components",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Reusable detail-page components: PageHeader, DetailDrawer, DescriptionList, SectionCard",
+  "scripts": {
+    "dev": "vite --port 5180 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 5181 --strictPort",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "shots": "node scripts/capture.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.1",
+    "tdesign-react": "^1.19.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.0.1",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "playwright": "^1.65.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

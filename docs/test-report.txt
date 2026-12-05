@@ -1,0 +1,52 @@
+﻿# 测试日志（实跑输出摘录）
+
+命令：npm test -- --run（等价于 npx vitest run）
+环境：Node v26.13.1 / vitest 2.1.8 / jsdom / @testing-library/react 16.0.1
+退出码：0
+
+```text
+ ✓ src/utils/__tests__/formatMoney.test.ts > formatMoney（整数分转元） > AC3 money 类型传入 123456 显示 1,234.56
+ ✓ src/utils/__tests__/formatMoney.test.ts > formatMoney（整数分转元） > AC3 千分位与两位小数：100 分显示 1.00、0 分显示 0.00
+ ✓ src/utils/__tests__/formatMoney.test.ts > formatMoney（整数分转元） > AC3 负数保留符号并且不丢分位：-1 分显示 -0.01
+ ✓ src/utils/__tests__/formatMoney.test.ts > formatMoney（整数分转元） > AC3 大额金额不因浮点除法丢精度
+ ✓ src/utils/__tests__/formatMoney.test.ts > formatMoney（整数分转元） > AC3 空值显示破折号而不是 NaN
+ ✓ src/utils/__tests__/formatMoney.test.ts > maskPhone / formatDate 辅助函数 > 11 位手机号保留前 3 后 4，中间 4 个星号
+ ✓ src/utils/__tests__/formatMoney.test.ts > maskPhone / formatDate 辅助函数 > 日期按字符串取值，不受时区影响
+ ✓ src/components/__tests__/DescriptionList.test.tsx > DescriptionList > AC3 money 类型传入 123456 渲染 1,234.56，空值渲染破折号
+ ✓ src/components/__tests__/DescriptionList.test.tsx > DescriptionList > AC4 无权限时 maskedPhone 只显示脱敏号码，不渲染「查看」按钮
+ ✓ src/components/__tests__/SectionCard.test.tsx > SectionCard > 渲染标题、操作区与内容
+ ✓ src/components/__tests__/DetailDrawer.test.tsx > DetailDrawer > AC1 带 drawer=company:示例 id 的链接打开页面时抽屉自动打开并加载该记录
+ ✓ src/components/__tests__/DetailDrawer.test.tsx > DetailDrawer > AC1 没有 drawer 参数时不渲染抽屉
+ ✓ src/components/__tests__/DetailDrawer.test.tsx > DetailDrawer > AC1 非法 drawer 参数被忽略，抽屉保持关闭
+ ✓ src/components/__tests__/DetailDrawer.test.tsx > DetailDrawer > AC1 对象类型不在白名单时不打开抽屉
+ ✓ src/components/__tests__/DetailDrawer.test.tsx > DetailDrawer > AC1 记录不存在时抽屉打开并给出提示
+ ✓ src/components/__tests__/DescriptionList.test.tsx > DescriptionList > AC4 有权限点击「查看」时审计回调被调用 1 次，并展示完整号码
+ ✓ src/components/__tests__/SectionCard.test.tsx > SectionCard > 可折叠卡片点击后隐藏内容并切换 aria-expanded
+ ✓ src/components/__tests__/SectionCard.test.tsx > SectionCard > defaultCollapsed 为 true 时初始折叠
+ ✓ src/components/__tests__/DetailDrawer.test.tsx > DetailDrawer > AC1 Esc 关闭抽屉并从地址移除 drawer 参数
+ ✓ src/components/__tests__/PageHeader.test.tsx > PageHeader > AC2 切换标签页后地址栏写入 tab 参数，刷新（重新挂载）仍停留在同一标签页 357ms
+ ✓ src/components/__tests__/PageHeader.test.tsx > PageHeader > AC2 默认标签不写入 URL，保持地址干净
+ ✓ src/pages/demo/DetailDemo.test.tsx > 演示页 /demo/detail > AC1 直接访问 drawer=company:c-1002 的链接，抽屉自动打开并加载该企业 360ms
+ ✓ src/components/__tests__/DetailDrawer.test.tsx > DetailDrawer > AC1 列表上下文中「下一条」切换到下一条记录并同步地址
+ ✓ src/components/__tests__/DetailDrawer.test.tsx > DetailDrawer > AC1 首条记录时「上一条」禁用
+ ✓ src/components/__tests__/DetailDrawer.test.tsx > DetailDrawer > 抽屉宽度按 640 / 960 两档写入面板宽度
+ ✓ src/components/__tests__/DetailDrawer.test.tsx > DetailDrawer > parseDrawerParam 解析规则
+ ✓ src/components/__tests__/DescriptionList.test.tsx > DescriptionList > AC4 有权限时重复展开不重复审计（auditOnce 默认开启）
+ ✓ src/components/__tests__/DescriptionList.test.tsx > DescriptionList > maskedPhone 空值渲染破折号且不渲染「查看」按钮
+ ✓ src/components/__tests__/DescriptionList.test.tsx > DescriptionList > 列数 1 至 4 通过 data-columns 暴露给网格样式
+ ✓ src/components/__tests__/PageHeader.test.tsx > PageHeader > AC2 切换标签页时保留其余查询参数
+ ✓ src/components/__tests__/PageHeader.test.tsx > PageHeader > AC2 非法 tab 值回落到第一个标签且不报错
+ ✓ src/pages/demo/DetailDemo.test.tsx > 演示页 /demo/detail > AC2 切换标签页后地址携带 tab，重新挂载仍停留在该标签页
+ ✓ src/pages/demo/DetailDemo.test.tsx > 演示页 /demo/detail > AC3 演示页展示 1,234.56 与空值破折号
+ ✓ src/components/__tests__/DescriptionList.test.tsx > DescriptionList > tag / date / link / copyable 四种类型按类型渲染
+ ✓ src/components/__tests__/PageHeader.test.tsx > PageHeader > 无历史记录时返回按钮回到 fallbackPath
+ ✓ src/components/__tests__/PageHeader.test.tsx > PageHeader > 有历史记录时返回按钮执行后退而不是跳 fallbackPath
+ ✓ src/components/__tests__/PageHeader.test.tsx > PageHeader > 渲染状态标签区与操作区
+ ✓ src/pages/demo/DetailDemo.test.tsx > 演示页 /demo/detail > AC4 关闭权限码时不出现「查看」按钮，打开后点击写入一条审计记录
+ ✓ src/pages/demo/DetailDemo.test.tsx > 演示页 /demo/detail > 列表「查看详情」按钮把 drawer 参数写入地址并打开抽屉
+ Test Files  6 passed (6)
+      Tests  39 passed (39)
+   Start at  23:13:04
+   Duration  37.65s (transform 12.88s, setup 4.06s, collect 132.57s, tests 3.24s, environment 9.10s, prepare 2.50s)
+```
+
